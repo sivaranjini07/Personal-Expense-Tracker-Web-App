@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Welcome · PocketLedger{% endblock %}
+{% block content %}
+<section class="hero-panel">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-7">
+      <span class="eyebrow">YOUR MONEY, MADE CLEAR</span>
+      <h1 class="display-4 fw-bold mt-3">A simpler way to understand your money.</h1>
+      <p class="lead text-secondary mt-3">Record income and expenses, see where your money goes, and make more confident everyday decisions.</p>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <a class="btn btn-primary btn-lg" href="{{ url_for('register') }}">Get started</a>
+        <a class="btn btn-outline-secondary btn-lg" href="{{ url_for('login') }}">I already have an account</a>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="preview-card">
+        <div class="d-flex justify-content-between"><span class="text-muted">This month</span><span class="status-dot">● Overview</span></div>
+        <div class="display-6 fw-bold mt-3">₹ 18,450</div>
+        <div class="text-muted small">Illustrative balance</div>
+        <div class="mini-bars mt-4"><i style="height:38%"></i><i style="height:65%"></i><i style="height:48%"></i><i style="height:82%"></i><i style="height:57%"></i><i style="height:95%"></i><i style="height:70%"></i></div>
+        <div class="d-flex justify-content-between small text-muted mt-2"><span>Track spending</span><span>Build better habits</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="row g-3 mt-4">
+  <div class="col-md-4"><div class="feature-card"><h5>Record transactions</h5><p>Keep income and expenses together in one place.</p></div></div>
+  <div class="col-md-4"><div class="feature-card"><h5>Organize spending</h5><p>Use categories and filters to find transactions quickly.</p></div></div>
+  <div class="col-md-4"><div class="feature-card"><h5>See the bigger picture</h5><p>Understand monthly totals and category-wise spending.</p></div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ mode }} transaction · PocketLedger{% endblock %}
+{% block content %}
+<div class="form-page"><div class="form-card">
+  <a class="small text-decoration-none" href="{{ url_for('transactions') }}">← Back to transactions</a>
+  <h2 class="fw-bold mt-3">{{ mode }} transaction</h2><p class="text-muted">Enter the details below. Amounts must be greater than zero.</p>
+  <form method="post" id="transactionForm">
+    <div class="mb-3"><label class="form-label">Title</label><input class="form-control" name="title" maxlength="120" required value="{{ transaction.title if transaction else '' }}" placeholder="e.g. Monthly allowance"></div>
+    <div class="row g-3">
+      <div class="col-md-6"><label class="form-label">Type</label><select class="form-select" name="kind" id="kind" required><option value="expense" {{ 'selected' if not transaction or transaction.kind == 'expense' }}>Expense</option><option value="income" {{ 'selected' if transaction and transaction.kind == 'income' }}>Income</option></select></div>
+      <div class="col-md-6"><label class="form-label">Amount (₹)</label><input class="form-control" type="number" name="amount" min="0.01" max="9999999999.99" step="0.01" required value="{{ transaction.amount if transaction else '' }}" placeholder="0.00"></div>
+      <div class="col-md-6"><label class="form-label">Category</label><select class="form-select" name="category" id="category" required></select></div>
+      <div class="col-md-6"><label class="form-label">Date</label><input class="form-control" type="date" name="transaction_date" required value="{{ transaction.transaction_date.isoformat() if transaction else today }}"></div>
+    </div>
+    <div class="mt-3 mb-4"><label class="form-label">Notes (optional)</label><textarea class="form-control" name="notes" rows="3" maxlength="500" placeholder="Add a short note">{{ transaction.notes if transaction else '' }}</textarea></div>
+    <button class="btn btn-primary w-100" type="submit">{{ mode }} transaction</button>
+  </form>
+</div></div>
+{% endblock %}
+{% block scripts %}
+<script>
+const incomeCategories = {{ income_categories|tojson }};
+const expenseCategories = {{ expense_categories|tojson }};
+const kindSelect = document.getElementById('kind');
+const categorySelect = document.getElementById('category');
+const existingCategory = {{ (transaction.category if transaction else '')|tojson }};
+function updateCategories() {
+  const list = kindSelect.value === 'income' ? incomeCategories : expenseCategories;
+  const previous = categorySelect.value || existingCategory;
+  categorySelect.innerHTML = '';
+  list.forEach(item => {
+    const option = document.createElement('option');
+    option.value = item; option.textContent = item;
+    if (item === previous) option.selected = true;
+    categorySelect.appendChild(option);
+  });
+}
+kindSelect.addEventListener('change', updateCategories);
+updateCategories();
+</script>
+{% endblock %}

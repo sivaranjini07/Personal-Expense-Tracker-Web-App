@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · PocketLedger{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+  <div><span class="eyebrow">YOUR OVERVIEW</span><h1 class="fw-bold mt-1">Hello, {{ current_user.username }}.</h1><p class="text-muted mb-0">Here is your financial summary for {{ today.strftime('%B %Y') }}.</p></div>
+  <a class="btn btn-primary" href="{{ url_for('add_transaction') }}">+ Add transaction</a>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="stat-card"><div class="stat-label">Income this month</div><div class="stat-value text-success">₹{{ "{:,.2f}".format(total_income) }}</div></div></div>
+  <div class="col-md-4"><div class="stat-card"><div class="stat-label">Expenses this month</div><div class="stat-value text-danger">₹{{ "{:,.2f}".format(total_expenses) }}</div></div></div>
+  <div class="col-md-4"><div class="stat-card"><div class="stat-label">Net balance this month</div><div class="stat-value">₹{{ "{:,.2f}".format(balance) }}</div></div></div>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-lg-7"><div class="content-card h-100"><div class="d-flex justify-content-between align-items-center mb-3"><h5 class="fw-bold mb-0">Monthly spending trend</h5><span class="small text-muted">Last 6 months</span></div><canvas id="monthlyChart" height="115"></canvas></div></div>
+  <div class="col-lg-5"><div class="content-card h-100"><h5 class="fw-bold mb-3">Spending by category</h5>{% if category_labels %}<canvas id="categoryChart" height="190"></canvas>{% else %}<div class="empty-state">No expenses recorded this month yet.</div>{% endif %}</div></div>
+</div>
+<div class="content-card">
+  <div class="d-flex justify-content-between align-items-center mb-3"><h5 class="fw-bold mb-0">Recent transactions</h5><a href="{{ url_for('transactions') }}">View all</a></div>
+  {% if transactions %}
+  <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Transaction</th><th>Category</th><th>Date</th><th class="text-end">Amount</th></tr></thead><tbody>
+  {% for t in transactions %}<tr><td class="fw-semibold">{{ t.title }}<div class="small text-muted">{{ t.kind|title }}</div></td><td>{{ t.category }}</td><td>{{ t.transaction_date.strftime('%d %b %Y') }}</td><td class="text-end fw-semibold {{ 'text-success' if t.kind == 'income' else 'text-danger' }}">{{ '+' if t.kind == 'income' else '−' }}₹{{ "{:,.2f}".format(t.amount) }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state">No transactions yet. Add your first income or expense to get started.</div>{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const monthlyLabels = {{ monthly_labels|tojson }};
+const monthlyValues = {{ monthly_values|tojson }};
+new Chart(document.getElementById('monthlyChart'), {
+  type: 'line',
+  data: { labels: monthlyLabels, datasets: [{ label: 'Expenses (₹)', data: monthlyValues, borderWidth: 3, tension: .35, fill: true }] },
+  options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+});
+{% if category_labels %}
+new Chart(document.getElementById('categoryChart'), {
+  type: 'doughnut',
+  data: { labels: {{ category_labels|tojson }}, datasets: [{ data: {{ category_values|tojson }}, borderWidth: 2 }] },
+  options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+});
+{% endif %}
+</script>
+{% endblock %}

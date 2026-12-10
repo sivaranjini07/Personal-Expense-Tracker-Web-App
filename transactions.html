@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Transactions · PocketLedger{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+  <div><span class="eyebrow">YOUR RECORDS</span><h1 class="fw-bold mt-1">Transactions</h1><p class="text-muted mb-0">Review and manage your income and expenses.</p></div>
+  <a class="btn btn-primary" href="{{ url_for('add_transaction') }}">+ Add transaction</a>
+</div>
+<div class="content-card mb-3">
+  <form method="get" class="row g-2 align-items-end">
+    <div class="col-md-2"><label class="form-label small">Type</label><select class="form-select" name="kind"><option value="">All types</option><option value="income" {{ 'selected' if selected_kind == 'income' }}>Income</option><option value="expense" {{ 'selected' if selected_kind == 'expense' }}>Expense</option></select></div>
+    <div class="col-md-3"><label class="form-label small">Category</label><select class="form-select" name="category"><option value="">All categories</option>{% for c in categories %}<option value="{{ c }}" {{ 'selected' if selected_category == c }}>{{ c }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><label class="form-label small">From</label><input class="form-control" type="date" name="start_date" value="{{ start_date }}"></div>
+    <div class="col-md-2"><label class="form-label small">To</label><input class="form-control" type="date" name="end_date" value="{{ end_date }}"></div>
+    <div class="col-md-3 d-flex gap-2"><button class="btn btn-primary flex-grow-1">Apply filters</button><a class="btn btn-outline-secondary" href="{{ url_for('transactions') }}">Reset</a></div>
+  </form>
+</div>
+<div class="content-card">
+{% if transactions %}
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Title</th><th>Type</th><th>Category</th><th>Date</th><th class="text-end">Amount</th><th class="text-end">Actions</th></tr></thead><tbody>
+{% for t in transactions %}
+<tr><td class="fw-semibold">{{ t.title }}{% if t.notes %}<div class="small text-muted">{{ t.notes }}</div>{% endif %}</td><td><span class="badge {{ 'text-bg-success' if t.kind == 'income' else 'text-bg-warning' }}">{{ t.kind|title }}</span></td><td>{{ t.category }}</td><td>{{ t.transaction_date.strftime('%d %b %Y') }}</td><td class="text-end fw-semibold {{ 'text-success' if t.kind == 'income' else 'text-danger' }}">{{ '+' if t.kind == 'income' else '−' }}₹{{ "{:,.2f}".format(t.amount) }}</td><td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('edit_transaction', transaction_id=t.id) }}">Edit</a> <form class="d-inline" method="post" action="{{ url_for('delete_transaction', transaction_id=t.id) }}" onsubmit="return confirm('Delete this transaction?');"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}<div class="empty-state">No transactions match these filters.</div>{% endif %}
+</div>
+{% endblock %}
