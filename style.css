@@ -1,0 +1,32 @@
+:root { --ink:#182230; --muted:#687586; --line:#e8edf2; --surface:#ffffff; --canvas:#f6f8fb; --primary:#3659d9; }
+body { background:var(--canvas); color:var(--ink); min-height:100vh; }
+.app-nav { background:#17243b; }
+.navbar-brand { letter-spacing:-.4px; }
+.nav-link { color:rgba(255,255,255,.82)!important; }
+.nav-link:hover { color:#fff!important; }
+.hero-panel { background:linear-gradient(135deg,#fff 0%,#eef2ff 100%); border:1px solid var(--line); border-radius:24px; padding:clamp(28px,5vw,64px); }
+.eyebrow { color:var(--primary); font-size:.72rem; font-weight:800; letter-spacing:1.5px; }
+.btn-primary { background:var(--primary); border-color:var(--primary); }
+.btn-primary:hover { background:#2948bd; border-color:#2948bd; }
+.preview-card,.feature-card,.stat-card,.content-card,.form-card { background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:0 8px 28px rgba(27,42,72,.04); }
+.preview-card { padding:28px; }
+.status-dot { color:#18875c; font-size:.78rem; }
+.mini-bars { height:130px; display:flex; align-items:end; gap:12px; border-bottom:1px solid var(--line); }
+.mini-bars i { flex:1; display:block; background:linear-gradient(180deg,#7890f5,#3659d9); border-radius:7px 7px 0 0; }
+.feature-card { padding:22px; height:100%; }
+.feature-card p { color:var(--muted); margin:0; }
+.auth-wrap,.form-page { max-width:560px; margin:20px auto; }
+.form-card { padding:clamp(22px,4vw,36px); }
+.stat-card { padding:22px 24px; height:100%; }
+.stat-label { color:var(--muted); font-size:.9rem; }
+.stat-value { font-size:clamp(1.45rem,3vw,2rem); font-weight:750; margin-top:8px; overflow-wrap:anywhere; }
+.content-card { padding:22px; }
+.empty-state { padding:36px 16px; text-align:center; color:var(--muted); }
+.table { margin-bottom:0; }
+.table thead th { color:var(--muted); font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.5px; border-bottom-color:var(--line); }
+.table td { border-bottom-color:#f0f2f5; }
+.form-label { font-weight:600; font-size:.9rem; }
+.form-control,.form-select { border-color:#dce2ea; padding:.65rem .8rem; }
+.form-control:focus,.form-select:focus { border-color:#8da0f0; box-shadow:0 0 0 .2rem rgba(54,89,217,.12); }
+footer { color:#8490a0!important; }
+@media (max-width:576px) { .content-card { padding:16px; } .table { font-size:.88rem; } }
